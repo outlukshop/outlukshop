@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15231e">
+  <meta name="description" content="A private shop management workspace for OUTLUK menswear.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>OUTLUK — Owner workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="sample.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" data-view="overview" aria-label="OUTLUK home">
+        <span class="brand-mark">O</span>
+        <span class="brand-word">OUTLUK<span class="brand-dot">.</span><small>OWNER WORKSPACE</small></span>
+      </a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="overview"><span class="nav-icon" data-icon="grid"></span><span>Overview</span></button>
+        <button class="nav-link" data-view="inventory"><span class="nav-icon" data-icon="box"></span><span>Inventory</span><span class="nav-count" id="lowStockNav"></span></button>
+        <button class="nav-link" data-view="purchases"><span class="nav-icon" data-icon="bag"></span><span>Purchases</span></button>
+        <button class="nav-link" data-view="expenses"><span class="nav-icon" data-icon="receipt"></span><span>Expenses</span></button>
+        <div class="nav-divider"></div>
+        <div class="nav-label secondary-label">SHOP MANAGEMENT</div>
+        <button class="nav-link" data-view="suppliers"><span class="nav-icon" data-icon="users"></span><span>Suppliers</span></button>
+        <button class="nav-link" data-view="notes"><span class="nav-icon" data-icon="note"></span><span>Notes &amp; research</span></button>
+        <button class="nav-link" data-view="tasks"><span class="nav-icon" data-icon="spark"></span><span>Improvements</span><span class="nav-count" id="taskNav"></span></button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-tip">
+        <span class="tip-orbit"><span data-icon="spark"></span></span>
+        <p>Good records make<br>good decisions.</p>
+        <small>Your shop, in focus.</small>
+      </div>
+      <button class="nav-link settings-link" data-action="settings"><span class="nav-icon" data-icon="settings"></span><span>Settings &amp; data</span></button>
+      <div class="sidebar-profile">
+        <div class="avatar" id="sidebarAvatar">N</div>
+        <div class="profile-copy"><strong id="sidebarOwner">Neo</strong><small>Shop owner</small></div>
+        <button class="icon-button profile-settings" data-action="settings" aria-label="Open settings"><span data-icon="more"></span></button>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="mobileMenu" aria-label="Open navigation"><span data-icon="menu"></span></button>
+        <div class="breadcrumbs"><span>OUTLUK</span><span class="crumb-slash">/</span><strong id="breadcrumb">Overview</strong></div>
+        <div class="topbar-right">
+          <label class="global-search"><span data-icon="search"></span><input id="globalSearch" type="search" placeholder="Search your workspace" autocomplete="off"><kbd>⌘ K</kbd></label>
+          <button class="icon-button alerts-button" data-action="alerts" aria-label="View reminders"><span data-icon="bell"></span><i id="alertDot"></i></button>
+          <div class="topbar-divider"></div>
+          <button class="top-profile" data-action="settings"><span class="avatar small-avatar" id="topAvatar">N</span><span class="top-profile-name" id="topOwner">Neo</span><span class="chevron" data-icon="chevron"></span></button>
+          <button class="icon-button logout-button" data-action="logout" aria-label="Sign out" title="Sign out"><span data-icon="logout"></span></button>
+        </div>
+      </header>
+      <section class="page-content" id="appContent" aria-live="polite"></section>
+      <footer class="app-footer"><span><i class="status-light" id="syncDot"></i> <span id="syncText">Connecting to your Neon database…</span></span><span>OUTLUK <b>·</b> Private shop management</span></footer>
+    </main>
+  </div>
+  <div id="modalRoot"></div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
