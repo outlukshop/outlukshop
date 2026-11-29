@@ -35,16 +35,9 @@ export async function PUT(request: Request) {
   try {
     const sql = getSql();
     const [row] = await sql`
-      INSERT INTO owner_workspaces (owner_id, data, revision, updated_at)
-      VALUES (${user.id}, ${JSON.stringify(body.data)}::jsonb, 1, NOW())
-      ON CONFLICT (owner_id) DO UPDATE SET
-        data = EXCLUDED.data,
-        revision = owner_workspaces.revision + 1,
-        updated_at = NOW()
-      WHERE owner_workspaces.revision = ${revision}
-      RETURNING revision
+      SELECT save_owner_workspace(${user.id}, ${revision}, ${JSON.stringify(body.data)}::jsonb) AS revision
     `;
-    if (!row) return jsonError('This workspace changed in another window or device. Reload the page to get the latest data, then try again.', 409);
+    if (!row || row.revision === null) return jsonError('This workspace changed in another window or device. Reload the page to get the latest data, then try again.', 409);
     return Response.json({ revision: Number(row.revision), savedAt: new Date().toISOString() }, { headers: { 'Cache-Control': 'no-store' } });
   } catch {
     return jsonError('Could not save to Neon. Your current changes are still on screen; check the connection and try again.', 500);
